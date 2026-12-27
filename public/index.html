@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HanU Dating — Hẹn hò sinh viên Đại học Hà Nội</title>
+  <meta name="description" content="Nền tảng kết nối, hẹn hò dành riêng cho sinh viên Trường Đại học Hà Nội (HanU), xác thực bằng email trường." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-heart">♥</span> HanU Dating</div>
+    <nav class="topbar-links">
+      <button class="link-btn" data-open-modal="termsModal">Điều khoản</button>
+      <button class="link-btn" data-open-modal="privacyModal">Bảo mật</button>
+      <button class="link-btn" data-open-modal="safetyModal">An toàn</button>
+    </nav>
+  </header>
+
+  <!-- ======= LANDING / ĐĂNG NHẬP ======= -->
+  <main id="landingView">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Gặp gỡ sinh viên HanU,<br />chỉ HanU mà thôi.</h1>
+        <p>
+          HanU Dating là không gian hẹn hò riêng cho sinh viên Trường Đại học Hà Nội.
+          Chỉ email trường mới đăng nhập được, hồ sơ tách biệt hoàn toàn, và chỉ khi
+          cả hai cùng thích nhau mới nhắn tin được.
+        </p>
+        <ul class="hero-points">
+          <li>✓ Xác thực bằng email sinh viên HanU — không cần mật khẩu</li>
+          <li>✓ Quẹt thẻ, match 2 chiều mới mở khung chat</li>
+          <li>✓ Chặn &amp; báo cáo bất cứ lúc nào, ẩn hồ sơ khi muốn nghỉ</li>
+        </ul>
+        <p class="disclaimer">
+          Dự án do sinh viên phát triển, <strong>không phải trang chính thức</strong>
+          của Trường Đại học Hà Nội.
+        </p>
+      </div>
+
+      <div class="login-card">
+        <h2>Đăng nhập bằng email trường</h2>
+        <div id="otpStepEmail">
+          <label for="emailInput">Email sinh viên HanU</label>
+          <input id="emailInput" type="email" placeholder="masinhvien@hanu.edu.vn" autocomplete="email" />
+          <label class="checkbox-row">
+            <input id="ageCheckbox" type="checkbox" />
+            <span>Tôi xác nhận mình đã đủ 18 tuổi và đồng ý với
+              <button type="button" class="inline-link" data-open-modal="termsModal">Điều khoản</button> cùng
+              <button type="button" class="inline-link" data-open-modal="privacyModal">Chính sách bảo mật</button>.</span>
+          </label>
+          <button id="requestOtpBtn" class="btn btn-primary btn-block">Gửi mã xác thực</button>
+        </div>
+        <div id="otpStepCode" hidden>
+          <p class="muted">Mã 6 số đã được gửi tới <strong id="otpEmailLabel"></strong>. Mã có hiệu lực 10 phút.</p>
+          <label for="codeInput">Mã xác thực</label>
+          <input id="codeInput" type="text" inputmode="numeric" autocomplete="one-time-code"
+                 maxlength="6" placeholder="••••••" class="code-input" />
+          <button id="verifyOtpBtn" class="btn btn-primary btn-block">Xác thực &amp; đăng nhập</button>
+          <div class="row-between">
+            <button id="backToEmailBtn" class="link-btn">Đổi email</button>
+            <button id="resendOtpBtn" class="link-btn">Gửi lại mã</button>
+          </div>
+        </div>
+        <p id="loginError" class="error-text" role="alert"></p>
+        <p id="loginInfo" class="info-text"></p>
+      </div>
+    </section>
+
+    <section class="features">
+      <article>
+        <h3>🔒 Chỉ sinh viên HanU</h3>
+        <p>Đăng nhập bằng mã OTP gửi về email trường. Người ngoài trường không vào được, không cần tạo mật khẩu.</p>
+      </article>
+      <article>
+        <h3>💘 Match mới được chat</h3>
+        <p>Xem thẻ hồ sơ, bấm Thích hoặc Bỏ qua. Chỉ khi hai bên cùng thích nhau, khung nhắn tin mới mở.</p>
+      </article>
+      <article>
+        <h3>🛡️ Bạn kiểm soát</h3>
+        <p>Ẩn hồ sơ bất cứ lúc nào, chặn và báo cáo người làm bạn khó chịu. Email trường không bao giờ hiển thị cho người khác.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- ======= ỨNG DỤNG SAU ĐĂNG NHẬP ======= -->
+  <main id="appView" hidden>
+    <nav class="app-nav">
+      <button class="nav-btn active" data-view="discoverView">Khám phá</button>
+      <button class="nav-btn" data-view="matchesView">Match <span id="unreadBadge" class="badge" hidden>0</span></button>
+      <button class="nav-btn" data-view="profileView">Hồ sơ</button>
+    </nav>
+
+    <!-- Khám phá -->
+    <section id="discoverView" class="view">
+      <div class="filters">
+        <select id="filterFaculty"><option value="">Mọi khoa</option></select>
+        <select id="filterCohort"><option value="">Mọi khóa</option></select>
+        <button id="applyFiltersBtn" class="btn btn-ghost">Lọc</button>
+      </div>
+      <div id="deckArea"></div>
+      <div id="deckActions" class="deck-actions" hidden>
+        <button id="passBtn" class="action-btn action-pass" title="Bỏ qua">✕</button>
+        <button id="superlikeBtn" class="action-btn action-super" title="Siêu thích">★</button>
+        <button id="likeBtn" class="action-btn action-like" title="Thích">♥</button>
+      </div>
+      <div id="cardSafety" class="card-safety" hidden>
+        <button id="reportCardBtn" class="link-btn">Báo cáo</button>
+        <span>·</span>
+        <button id="blockCardBtn" class="link-btn">Chặn người này</button>
+      </div>
+    </section>
+
+    <!-- Match & chat -->
+    <section id="matchesView" class="view" hidden>
+      <div class="matches-layout">
+        <div class="matches-list-wrap">
+          <h2>Match của bạn</h2>
+          <div id="matchesList"></div>
+        </div>
+        <div id="chatPane" class="chat-pane" hidden>
+          <div class="chat-header">
+            <button id="chatBackBtn" class="link-btn">←</button>
+            <strong id="chatTitle"></strong>
+            <div class="chat-header-actions">
+              <button id="reportChatBtn" class="link-btn">Báo cáo</button>
+              <button id="blockChatBtn" class="link-btn">Chặn</button>
+              <button id="unmatchBtn" class="link-btn">Hủy match</button>
+            </div>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Nhắn gì đó dễ thương…" maxlength="2000" autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Gửi</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hồ sơ -->
+    <section id="profileView" class="view" hidden>
+      <h2 id="profileHeading">Hồ sơ của bạn</h2>
+      <p class="muted" id="profileEmailLabel"></p>
+      <div class="profile-photo-row">
+        <div id="myAvatar" class="avatar avatar-lg"></div>
+        <div>
+          <label class="btn btn-ghost" for="photoInput">Tải ảnh lên</label>
+          <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          <button id="removePhotoBtn" class="link-btn">Xóa ảnh</button>
+          <p class="muted small">Ảnh JPG/PNG/WebP, tối đa 5MB. Không có ảnh thì dùng chữ cái đầu tên.</p>
+        </div>
+      </div>
+      <form id="profileForm" class="profile-form">
+        <label>Tên hiển thị
+          <input name="displayName" maxlength="50" required placeholder="Ví dụ: Linh" />
+        </label>
+        <div class="form-grid">
+          <label>Năm sinh
+            <input name="birthYear" type="number" min="1960" max="2010" required placeholder="2005" />
+          </label>
+          <label>Khóa (năm nhập học)
+            <select name="cohort" id="cohortSelect" required></select>
+          </label>
+          <label>Giới tính
+            <select name="gender" required>
+              <option value="female">Nữ</option>
+              <option value="male">Nam</option>
+              <option value="other">Khác</option>
+            </select>
+          </label>
+          <label>Muốn gặp
+            <select name="lookingFor" required>
+              <option value="everyone">Tất cả</option>
+              <option value="female">Nữ</option>
+              <option value="male">Nam</option>
+            </select>
+          </label>
+        </div>
+        <label>Khoa / ngành
+          <select name="faculty" id="facultySelect" required></select>
+        </label>
+        <label>Giới thiệu bản thân
+          <textarea name="bio" rows="4" maxlength="500" placeholder="Vài dòng về bạn: học gì, thích gì, cuối tuần thường làm gì…"></textarea>
+        </label>
+        <label>Sở thích (cách nhau bằng dấu phẩy, tối đa 10)
+          <input name="interests" maxlength="300" placeholder="Cà phê, K-pop, chạy bộ, chụp ảnh" />
+        </label>
+        <label class="checkbox-row">
+          <input name="visible" type="checkbox" checked />
+          <span>Hiển thị hồ sơ của tôi trong mục Khám phá (bỏ chọn để tạm ẩn)</span>
+        </label>
+        <p id="profileError" class="error-text" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Lưu hồ sơ</button>
+      </form>
+      <div class="profile-footer">
+        <button id="logoutBtn" class="btn btn-ghost">Đăng xuất</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= MODALS ======= -->
+  <div id="termsModal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal>✕</button>
+      <h2>Điều khoản sử dụng</h2>
+      <div class="modal-body">
+        <p><strong>HanU Dating là dự án do sinh viên phát triển, không phải dịch vụ chính thức của Trường Đại học Hà Nội.</strong></p>
+        <h3>1. Điều kiện sử dụng</h3>
+        <p>Bạn phải đủ 18 tuổi và là sinh viên Trường Đại học Hà Nội, xác thực bằng email trường được cấp. Mỗi người chỉ dùng một tài khoản của chính mình; không mạo danh người khác.</p>
+        <h3>2. Hành vi bị cấm</h3>
+        <p>Quấy rối, xúc phạm, gửi nội dung khiêu dâm hoặc bạo lực, spam/quảng cáo, lừa đảo, thu thập thông tin của người dùng khác, hoặc dùng dịch vụ cho mục đích thương mại khi chưa được phép.</p>
+        <h3>3. Nội dung của bạn</h3>
+        <p>Bạn chịu trách nhiệm về ảnh và thông tin mình đăng. Không đăng ảnh của người khác khi chưa được đồng ý. Ban quản trị có thể gỡ nội dung và khóa tài khoản vi phạm mà không cần báo trước.</p>
+        <h3>4. An toàn khi gặp mặt</h3>
+        <p>Hãy gặp ở nơi công cộng, báo cho bạn bè biết lịch trình, và tự chịu trách nhiệm về quyết định gặp gỡ ngoài đời. Dịch vụ không kiểm chứng danh tính ngoài việc xác thực email trường.</p>
+        <h3>5. Thay đổi điều khoản</h3>
+        <p>Điều khoản có thể được cập nhật; phiên bản mới nhất luôn được đăng tại đây.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal>✕</button>
+      <h2>Chính sách bảo mật</h2>
+      <div class="modal-body">
+        <h3>Dữ liệu chúng tôi lưu</h3>
+        <p>Email trường (chỉ để đăng nhập, không hiển thị cho người dùng khác), thông tin hồ sơ bạn tự điền, ảnh bạn tải lên, lượt thích/bỏ qua, match, tin nhắn, cùng báo cáo/chặn để xử lý vi phạm.</p>
+        <h3>Mã xác thực &amp; phiên đăng nhập</h3>
+        <p>Mã OTP và token phiên được lưu dưới dạng băm (hash), không lưu dạng gốc. Mã OTP hết hạn sau 10 phút.</p>
+        <h3>Chia sẻ dữ liệu</h3>
+        <p>Chúng tôi không bán dữ liệu và không chia sẻ cho bên thứ ba, trừ khi pháp luật yêu cầu. Hồ sơ của bạn chỉ hiển thị cho sinh viên HanU đã đăng nhập; bạn có thể ẩn hồ sơ bất cứ lúc nào trong mục Hồ sơ.</p>
+        <h3>Quyền của bạn</h3>
+        <p>Bạn có thể sửa hoặc ẩn hồ sơ, xóa ảnh, hủy match, chặn người khác. Muốn xóa toàn bộ tài khoản và dữ liệu, hãy liên hệ ban quản trị qua email được công bố trên trang này khi dịch vụ chính thức ra mắt.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="safetyModal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal>✕</button>
+      <h2>Mẹo an toàn</h2>
+      <div class="modal-body">
+        <ul>
+          <li>Không chuyển tiền, không chia sẻ mã OTP, mật khẩu hay thông tin ngân hàng cho bất kỳ ai.</li>
+          <li>Gặp lần đầu ở nơi công cộng trong trường hoặc quán cà phê đông người; báo bạn bè biết bạn đi đâu.</li>
+          <li>Tin vào cảm giác của mình: thấy khó chịu thì chặn và báo cáo ngay.</li>
+          <li>Ảnh hồ sơ nên là ảnh của chính bạn; tránh để lộ địa chỉ nhà, lịch học chi tiết.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="matchModal" class="modal" hidden>
+    <div class="modal-card modal-center">
+      <div class="match-heart">💘</div>
+      <h2>Match rồi!</h2>
+      <p id="matchModalText"></p>
+      <button id="matchChatBtn" class="btn btn-primary btn-block">Nhắn tin ngay</button>
+      <button class="btn btn-ghost btn-block" data-close-modal>Tiếp tục khám phá</button>
+    </div>
+  </div>
+
+  <div id="reportModal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal>✕</button>
+      <h2>Báo cáo người dùng</h2>
+      <div class="modal-body">
+        <label>Lý do
+          <select id="reportReason"></select>
+        </label>
+        <label>Chi tiết (không bắt buộc)
+          <textarea id="reportDetails" rows="3" maxlength="1000"></textarea>
+        </label>
+        <label class="checkbox-row">
+          <input id="reportAlsoBlock" type="checkbox" checked />
+          <span>Đồng thời chặn người này</span>
+        </label>
+        <button id="submitReportBtn" class="btn btn-primary btn-block">Gửi báo cáo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <footer class="footer">
+    <p>HanU Dating — dự án sinh viên, không phải trang chính thức của Trường Đại học Hà Nội.
+      Chỉ dành cho người từ 18 tuổi.</p>
+    <p>
+      <button class="link-btn" data-open-modal="termsModal">Điều khoản</button> ·
+      <button class="link-btn" data-open-modal="privacyModal">Bảo mật</button> ·
+      <button class="link-btn" data-open-modal="safetyModal">An toàn</button>
+    </p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

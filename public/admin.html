@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị — HanU Dating</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .admin-wrap { max-width: 920px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    .report-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.2rem; margin-bottom:0.8rem; }
+    .report-card .meta { color: var(--muted); font-size: 0.9rem; }
+    .admin-actions { display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.6rem; }
+    .admin-actions .btn { margin-top:0; padding:0.45rem 1rem; }
+    .token-row { display:flex; gap:0.6rem; margin:1rem 0 1.5rem; }
+    .token-row input { flex:1; }
+    .token-row .btn { margin-top:0; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-heart">♥</span> HanU Dating — Quản trị</div>
+    <a href="/" class="link-btn">Về trang chính</a>
+  </header>
+  <main class="admin-wrap">
+    <h1 style="font-size:1.8rem">Kiểm duyệt báo cáo</h1>
+    <p class="muted">Nhập ADMIN_TOKEN (trong file .env của server) để xem báo cáo và khóa/mở khóa tài khoản.
+      Token chỉ lưu trong phiên trình duyệt này (sessionStorage).</p>
+    <div class="token-row">
+      <input id="tokenInput" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" />
+      <button id="loadBtn" class="btn btn-primary">Tải dữ liệu</button>
+    </div>
+    <p id="adminError" class="error-text"></p>
+
+    <h2>Báo cáo gần nhất</h2>
+    <div id="reportsList"><p class="muted">Chưa tải.</p></div>
+
+    <h2 style="margin-top:2.5rem">Tài khoản đang bị khóa</h2>
+    <div id="bannedList"><p class="muted">Chưa tải.</p></div>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/admin.js"></script>
+</body>
+</html>
